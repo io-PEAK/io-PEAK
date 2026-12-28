@@ -1,8 +1,8 @@
 <p align="right">
-<img alt="Profile views" src="https://komarev.com/ghpvc/?username=io-peak&style=flat&label=views&color=646b64" height="17">&nbsp;&nbsp;&nbsp;
-<a href="https://shivam-nagar.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/web-dark.svg"><img alt="Website" src="assets/playground/web-light.svg" width="20"></picture></a>&nbsp;&nbsp;&nbsp;
-<a href="https://x.com/youkwhat"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/x-dark.svg"><img alt="X" src="assets/playground/x-light.svg" width="20"></picture></a>&nbsp;&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/shivam-nagar-067880240/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/linkedin-dark.svg"><img alt="LinkedIn" src="assets/playground/linkedin-light.svg" width="20"></picture></a>
+<img alt="Profile views" src="https://komarev.com/ghpvc/?username=io-peak&style=flat&label=views&color=646b64" height="20" align="middle">&nbsp;&nbsp;&nbsp;
+<a href="https://shivam-nagar.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/web-dark.svg"><img alt="Website" src="assets/playground/web-light.svg" width="20" height="20" align="middle"></picture></a>&nbsp;&nbsp;&nbsp;
+<a href="https://x.com/youkwhat"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/x-dark.svg"><img alt="X" src="assets/playground/x-light.svg" width="20" height="20" align="middle"></picture></a>&nbsp;&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/shivam-nagar-067880240/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/linkedin-dark.svg"><img alt="LinkedIn" src="assets/playground/linkedin-light.svg" width="20" height="20" align="middle"></picture></a>
 </p>
 
 <picture>
