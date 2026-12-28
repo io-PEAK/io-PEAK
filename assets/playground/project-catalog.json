@@ -1,0 +1,62 @@
+[
+  {
+    "name": "dotfiles",
+    "slug": "dotfiles",
+    "url": "https://github.com/io-PEAK/dotfiles",
+    "label": "terminal setup"
+  },
+  {
+    "name": "tig-catppuccin",
+    "slug": "tig-catppuccin",
+    "url": "https://github.com/io-PEAK/tig-catppuccin",
+    "label": "terminal theme"
+  },
+  {
+    "name": "srm-elab-daa-level-1",
+    "slug": "srm-elab-daa-level-1",
+    "url": "https://github.com/io-PEAK/srm-elab-daa-level-1",
+    "label": "algorithm notes"
+  },
+  {
+    "name": "io-PEAK",
+    "slug": "io-peak",
+    "url": "https://github.com/io-PEAK/io-PEAK",
+    "label": "profile playground"
+  },
+  {
+    "name": "india-edu-cities-data",
+    "slug": "india-edu-cities-data",
+    "url": "https://github.com/io-PEAK/india-edu-cities-data",
+    "label": "education data"
+  },
+  {
+    "name": "Smart-Drone-Routing-System",
+    "slug": "smart-drone-routing-system",
+    "url": "https://github.com/io-PEAK/Smart-Drone-Routing-System",
+    "label": "route visualizer"
+  },
+  {
+    "name": "armoriq-dispute-agent",
+    "slug": "armoriq-dispute-agent",
+    "url": "https://github.com/io-PEAK/armoriq-dispute-agent",
+    "label": "dispute agent"
+  },
+  {
+    "name": "noeur-apk",
+    "slug": "noeur-apk",
+    "url": "https://github.com/io-PEAK/noeur-apk",
+    "label": "app releases"
+  },
+  {
+    "name": "noeur-sarvam",
+    "slug": "noeur-sarvam",
+    "url": "https://github.com/io-PEAK/noeur-sarvam",
+    "label": "health + fitness"
+  },
+  {
+    "name": "rewbit",
+    "slug": "rewbit",
+    "url": "https://github.com/io-PEAK/rewbit",
+    "label": "watch + ask"
+  }
+]

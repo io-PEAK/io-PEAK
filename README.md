@@ -1,103 +1,55 @@
-<div align="center">
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Space+Mono&weight=700&size=18&duration=2800&pause=1000&color=A7C080&center=true&vCenter=true&repeat=true&width=600&height=50&lines=%24+whoami;%3E+Shivam+Nagar;%24+cat+passion.txt;%3E+code+%7C+build+%7C+learn)](https://git.io/typing-svg)
-
-</div>
-
-<br/>
-
-<div align="center">
-
-<table style="border:1px solid #161b22; border-radius:8px; padding:10px; background-color:#0d1117;">
-<tr>
-<td align="center">
-<a href="https://github.com/io-PEAK">
-<img src="https://img.shields.io/badge/GitHub-0d1117?style=for-the-badge&logo=github&logoColor=white&labelColor=161b22"/>
-</a>
-</td>
-<td align="center">
-  <a href="https://www.linkedin.com/in/shivam-nagar-067880240/" style="text-decoration:none;">
-    <img width="28" src="https://img.icons8.com/?size=120&id=xuvGCOXi8Wyg&format=png&color=000000" style="display:block;"/>
-    <img src="https://img.shields.io/badge/Linkedin-0d1117?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=161b22" style="display:block;"/>
-  </a>
-</td>
-<td align="center">
-<a href="https://twitter.com/youkwhat">
-<img src="https://img.shields.io/badge/Twitter-0d1117?style=for-the-badge&logo=x&logoColor=white&labelColor=161b22"/>
-</a>
-</td>
-<td align="center">
-<img src="https://komarev.com/ghpvc/?username=io-peak&style=for-the-badge&label=Views" width="100"/>
-</td>
-</tr>
-</table>
-
-</div>
-
----
-
-## `whoami`
-
-```bash
-$ cat about.txt
-┌─────────────────────────────────────────────────────────────┐
-│                                                             │
-│   Name   : Shivam Nagar                                     │
-│   Role   : CS Student                                       │
-│   Stack  : Python · Java · JS · React · AWS                 │
-│   Status : Building · Learning                              │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
-```
-
----
-
-## `ls ./tech-stack`
-
-<div align="center">
-
-| **Languages** | **Frontend** | **Backend & DB** | **Tools** |
-|:---:|:---:|:---:|:---:|
-| ![Python](https://img.shields.io/badge/-Python-0D1117?style=flat&logo=python&logoColor=58a6ff) | ![React](https://img.shields.io/badge/-React-0D1117?style=flat&logo=react&logoColor=61dafb) | ![MySQL](https://img.shields.io/badge/-MySQL-0D1117?style=flat&logo=mysql&logoColor=58a6ff) | ![Git](https://img.shields.io/badge/-Git-0D1117?style=flat&logo=git&logoColor=f05033) |
-| <img width="20" alt="image" src="https://img.icons8.com/?size=100&id=GPfHz0SM85FX&format=png&color=000000"/>![Java](https://img.shields.io/badge/-Java-0D1117?style=flat&logo=amazonwebservices&logoColor=ff9900) | ![HTML5](https://img.shields.io/badge/-HTML5-0D1117?style=flat&logo=html5&logoColor=e34c26) | ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-0D1117?style=flat&logo=postgresql&logoColor=58a6ff) | <img width="20" alt="image" src="https://github.com/user-attachments/assets/86ac9ebe-918b-46c6-a01c-e16b1d37f7ec"/>![AWS](https://img.shields.io/badge/-AWS-0D1117?style=flat&logo=amazonwebservices&logoColor=ff9900) |
-| ![JavaScript](https://img.shields.io/badge/-JavaScript-0D1117?style=flat&logo=javascript&logoColor=f0db4f) | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/css.svg" width="15" alt="CSS Icon">![CSS3](https://img.shields.io/badge/-CSS3-0D1117?style=flat&logo=css3&logoColor=264de4) | ![SQLite](https://img.shields.io/badge/-SQLite-0D1117?style=flat&logo=sqlite&logoColor=58a6ff) | ![Linux](https://img.shields.io/badge/-Linux-0D1117?style=flat&logo=linux&logoColor=fcc624) |
-| | ![Tailwind](https://img.shields.io/badge/-Tailwind-0D1117?style=flat&logo=tailwindcss&logoColor=38bdf8) | | |
-| | ![Bootstrap](https://img.shields.io/badge/-Bootstrap-0D1117?style=flat&logo=bootstrap&logoColor=7952b3) | | |
-
-</div>
-
-## `git log --stat`
-
-<div align="center">
-&nbsp;<img src="https://streak-stats.demolab.com?user=io-PEAK&theme=everforest-dark&hide_border=true&border_radius=20&background=FFF9FD03)](https://git.io/streak-stats"/>
-</div>
-
-<br/>
-
-<p>
-  <img
-    src="https://ghstats.dev/api/card?username=io-PEAK&theme=forest&show_ring=false&custom_title=Github+Stats&border_radius=21"
-    height="320"
-    align="left"
-    alt="GitHub Stats"
-  />
-  <img
-    src="./assets/langs-card.svg"
-    height="320"
-    align="right"
-    alt="Most Used Languages"
-  />
+<p align="right">
+<img alt="Profile views" src="https://komarev.com/ghpvc/?username=io-peak&style=flat&label=views&color=646b64" height="17">&nbsp;&nbsp;&nbsp;
+<a href="https://shivam-nagar.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/web-dark.svg"><img alt="Website" src="assets/playground/web-light.svg" width="20"></picture></a>&nbsp;&nbsp;&nbsp;
+<a href="https://x.com/youkwhat"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/x-dark.svg"><img alt="X" src="assets/playground/x-light.svg" width="20"></picture></a>&nbsp;&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/shivam-nagar-067880240/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/linkedin-dark.svg"><img alt="LinkedIn" src="assets/playground/linkedin-light.svg" width="20"></picture></a>
 </p>
-<br clear="both" />
 
----
+<picture>
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/playground/playground-mobile-dark.svg">
+  <source media="(max-width: 480px)" srcset="assets/playground/playground-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/playground/playground-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/playground/playground-light.svg">
+  <img alt="Shivam Nagar's GitHub activity playground. Grey: actual contribution intensity. Gold: jump. Purple: real highest-intensity days; the mascot celebrates them. Red: cape flight. The score increases when the mascot lands on an uncollected contribution day." src="assets/playground/playground-light.svg" width="100%">
+</picture>
 
-## `watch contrib --snake`
+<br>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/io-PEAK/io-PEAK/output/github-snake-dark.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/io-PEAK/io-PEAK/output/github-snake.svg"/>
-    <img alt="contribution snake" src="https://raw.githubusercontent.com/io-PEAK/io-PEAK/output/github-snake-dark.svg" width="100%"/>
-  </picture>
-</div>
+<picture>
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/playground/stats-mobile-dark.svg">
+  <source media="(max-width: 480px)" srcset="assets/playground/stats-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/playground/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/playground/stats-light.svg">
+  <img alt="Authored commits, opened pull requests, issues, reviews, active days, streaks and aggregate private contributions over the past year." src="assets/playground/stats-light.svg" width="100%">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/playground/activity-mobile-dark.svg">
+  <source media="(max-width: 480px)" srcset="assets/playground/activity-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/playground/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/playground/activity-light.svg">
+  <img alt="Monthly contribution totals including private activity" src="assets/playground/activity-light.svg" width="100%">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/playground/languages-mobile-dark.svg">
+  <source media="(max-width: 480px)" srcset="assets/playground/languages-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/playground/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/playground/languages-light.svg">
+  <img alt="Language distribution by bytes across public and private owned repositories" src="assets/playground/languages-light.svg" width="100%">
+</picture>
+
+<br>
+
+<picture><source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/playground/projects-heading-mobile-dark.svg"><source media="(max-width: 480px)" srcset="assets/playground/projects-heading-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/playground/projects-heading-dark.svg"><img alt="Selected work" src="assets/playground/projects-heading-light.svg" width="100%"></picture>
+<!-- featured-projects:start -->
+<p align="center">
+<a href="https://github.com/io-PEAK/rewbit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/projects/rewbit-dark.svg"><img alt="rewbit — watch + ask" src="assets/playground/projects/rewbit-light.svg" width="228"></picture></a>&nbsp;&nbsp;
+<a href="https://github.com/io-PEAK/noeur-sarvam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/projects/noeur-sarvam-dark.svg"><img alt="noeur-sarvam — health + fitness" src="assets/playground/projects/noeur-sarvam-light.svg" width="228"></picture></a>&nbsp;&nbsp;
+<a href="https://github.com/io-PEAK/dotfiles"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/playground/projects/dotfiles-dark.svg"><img alt="dotfiles — terminal setup" src="assets/playground/projects/dotfiles-light.svg" width="228"></picture></a>&nbsp;&nbsp;
+</p>
+<!-- featured-projects:end -->
