@@ -425,6 +425,10 @@ def wheel_frames(value,place):
     if frames[-1][0]<1:frames.append((1.,offset))
     return frames
 
+def reel_width(display,compact):
+    slot=20 if compact else 24
+    return sum(slot+3 if c.isdigit() else (9 if c=="," else 14) for c in display) - (.5 if display[-1:].isdigit() else 0)
+
 def reel_number(p,display,x,y,index,compact):
     font=25 if compact else 30
     slot=20 if compact else 24
@@ -483,11 +487,12 @@ def stats_section(p,days,stats,repos,compact=False):
     row_step=79 if compact else 86
     rows=(len(things)+cols-1)//cols
     for j,(value,label) in enumerate(things):
-        row,col=divmod(j,cols);x=pad+col*slot;y=86+row*row_step
+        row,col=divmod(j,cols);cx=pad+(col+.5)*slot;y=86+row*row_step
         display=f"{value:,}" if isinstance(value,int) else value
+        x=cx-reel_width(display,compact)/2
         art,css=reel_number(p,display,x,y,j,compact)
         body.append(art);styles.append(css)
-        body.append(f'<g class="rise" style="animation-delay:{.21+j*.07}s">{text(x,y+23,label,11 if compact else 13,muted)}</g>')
+        body.append(f'<g class="rise" style="animation-delay:{.21+j*.07}s">{text(cx,y+23,label,11 if compact else 13,muted,extra='text-anchor="middle"')}</g>')
     desc="Last year, public and private accessible repositories; stars and repository count are current totals. Authored commits use GitHub commit search, calendar uses contribution attribution. "+", ".join(f"{v} {l}" for v,l in things)
     height=86+(rows-1)*row_step+65
     return section_svg(w,height,"GitHub statistics",desc,"".join(body),"".join(styles))

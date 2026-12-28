@@ -120,6 +120,18 @@ class PlaygroundTest(unittest.TestCase):
         self.assertFalse(any(t>start for t,*_ in p.score_events(second,cells)))
         self.assertEqual(p.sample_motion(second)[-1][1][2],0)
 
+    def test_stats_are_centered_on_symmetric_column_centers(self):
+        labels={"contributions","authored commits","opened PRs","opened issues","submitted reviews","stars total","repositories total","active days","best streak","current streak","private contributions","peak days"}
+        for compact in [False,True]:
+            root=ET.fromstring(p.stats_section(p.THEMES["dark"],self.days,{"commits":100,"prs":9,"issues":4,"reviews":2,"private_contributions":6},self.repos,compact))
+            texts=[e for e in root.iter(NS+"text") if e.text in labels]
+            self.assertEqual(len(texts),12)
+            w,pad,cols=(340,4,2) if compact else (760,17,4)
+            slot=(w-2*pad)/cols
+            centers={round(float(e.get("x")),4) for e in texts}
+            self.assertEqual(centers,{round(pad+(j+.5)*slot,4) for j in range(cols)})
+            self.assertTrue(all(e.get("text-anchor")=="middle" for e in texts))
+
     def test_readme_uses_only_existing_local_art(self):
         readme=(ROOT/"README.md").read_text()
         for name in re.findall(r'(?:srcset|src)="(assets/[^"]+)"',readme):
