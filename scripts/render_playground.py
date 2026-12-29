@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/playground"
 USER = "io-PEAK"
 PERIOD = 14.8
-CYCLE = PERIOD * 2
+NAP_EXTENSION = 1.4
+CYCLE = PERIOD * 2 + NAP_EXTENSION
 DELAY = 1.2
 THEMES = {
     "light": dict(ink="#20211f", muted="#666a64", top=["#e8e8e3","#cdcec6","#a9ada1","#787e70","#454d40"], side=["#cecec6","#b1b3a8","#8b9083","#62685b","#353b32"], edge="#ffffff", shadow="#343b35", hop="#d9a52f", peak="#9372c8", flight="#cf424b", cape="#ce3540", cape_line="#f39194", eyes="#f9f8f3"),
@@ -171,7 +172,7 @@ def route(cells,seed,start=None,rest=False):
     if duration>PERIOD-reserved:
         factor=(PERIOD-reserved)/duration
         actions=[(k,a,b,t*factor) for k,a,b,t in actions];duration=sum(x[3] for x in actions)
-    actions.append(("sleep" if rest else "idle",a,a,PERIOD-duration))
+    actions.append(("sleep" if rest else "idle",a,a,PERIOD-duration+(NAP_EXTENSION if rest else 0)))
     segments=[];at=0.
     for kind,start,end,dur in actions:
         segments.append((kind,start,end,round(at,6),round(at+dur,6)));at+=dur

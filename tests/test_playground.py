@@ -116,7 +116,10 @@ class PlaygroundTest(unittest.TestCase):
         self.assertFalse(any(k=="sleep" for k,*_ in first))
         self.assertEqual(second[-1][0],"sleep")
         _,a,b,start,end=second[-1]
-        self.assertEqual(a,b);self.assertGreaterEqual(end-start,2.5)
+        self.assertEqual(a,b);self.assertGreaterEqual(end-start,4.0)
+        self.assertAlmostEqual(end,p.PERIOD+p.NAP_EXTENSION,places=5)
+        self.assertEqual(p.CYCLE,2*p.PERIOD+p.NAP_EXTENSION)
+        self.assertEqual(p.sample_motion(second)[-1][0],round(p.PERIOD+p.NAP_EXTENSION,5))
         self.assertFalse(any(t>start for t,*_ in p.score_events(second,cells)))
         self.assertEqual(p.sample_motion(second)[-1][1][2],0)
 
