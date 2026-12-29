@@ -44,7 +44,7 @@ class PlaygroundTest(unittest.TestCase):
         self.assertTrue({"hop","flight","peak"}.issubset(kinds))
     def test_all_art_safe_and_theme_aware(self):
         assets=p.create_art(self.days,self.repos,self.languages,1)
-        self.assertEqual(len(assets),32)
+        self.assertEqual(len(assets),36)
         self.assertEqual(assets,p.create_art(self.days,self.repos,self.languages,1))
         for filename,source in assets.items():
             self.assertEqual(ET.fromstring(source).tag,NS+"svg")
@@ -134,6 +134,27 @@ class PlaygroundTest(unittest.TestCase):
             centers={round(float(e.get("x")),4) for e in texts}
             self.assertEqual(centers,{round(pad+(j+.5)*slot,4) for j in range(cols)})
             self.assertTrue(all(e.get("text-anchor")=="middle" for e in texts))
+
+    def test_stack_has_all_tools_and_local_theme_variants(self):
+        for compact in (False, True):
+            for theme in p.THEMES.values():
+                root=ET.fromstring(p.tech_stack_section(theme,compact))
+                names={g.get("data-tech") for g in root.iter(NS+"g") if g.get("data-tech")}
+                self.assertEqual(names,{name for _,group in p.STACK_GROUPS for name in group})
+                self.assertEqual(len(names),18)
+                for group in root.iter(NS+"g"):
+                    children=list(group)
+                    signals=[i for i,e in enumerate(children) if e.get("class")=="stack-signal"]
+                    if signals:
+                        tech=[i for i,e in enumerate(children) if e.get("data-tech")]
+                        self.assertEqual(len(tech),3)
+                        self.assertLess(signals[0],min(tech))
+
+    def test_floating_island_keeps_mascot_and_tiles_together(self):
+        root=ET.fromstring(p.build_board(p.THEMES["dark"],self.days,self.repos,self.languages,1))
+        island=next(g for g in root.iter(NS+"g") if g.get("class")=="island")
+        self.assertTrue(any(g.get("class")=="runner" for g in island.iter(NS+"g")))
+        self.assertEqual(sum("data-date" in g.attrib for g in island.iter(NS+"g")),len(p.recent(self.days)))
 
     def test_readme_uses_only_existing_local_art(self):
         readme=(ROOT/"README.md").read_text()

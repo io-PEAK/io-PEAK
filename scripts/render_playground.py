@@ -329,11 +329,18 @@ def build_board(p,days,repos,languages,seed,compact=False):
         color=p["peak"] if cells[key][1]==4 else p["hop"]
         css.append(f".{name}{{opacity:0;animation:{name} {CYCLE}s linear {DELAY}s infinite}}@keyframes {name}{{0%,{pct(when-.01)}{{opacity:0;transform:translateY(3px)}}{pct(when+.045)}{{opacity:1;transform:translateY(0)}}{pct(end)},100%{{opacity:0;transform:translateY(-12px)}}}}")
         body.append(f'<g class="earned {name}">{text(x,y-24,f"+{n}",12,color,extra="text-anchor='middle' font-weight='600'")}</g>')
+    # Suspend the whole board, mascot and landed highlights as one island.
+    # The ground shadow is independent, so the breathing motion feels elevated.
+    stage="".join(body[2:])
+    floor=f'<defs><filter id="island-shadow" x="-15%" y="-30%" width="130%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs><g class="island-floor"><path d="M104 98 724 204 652 300 32 194Z" fill="{p["shadow"]}" opacity="{.16 if p is THEMES["light"] else .45}" filter="url(#island-shadow)"/></g>'
+    stage=f'{floor}<g class="island">{stage}</g>'
+    css.append(".island{animation:float-island 7.6s ease-in-out infinite}@keyframes float-island{0%,100%{transform:translateY(-2px)}50%{transform:translateY(-10px)}}.island-floor{transform-origin:378px 199px;animation:float-shadow 7.6s ease-in-out infinite}@keyframes float-shadow{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.46;transform:scale(.965)}}")
     # On phones, the same calendar artwork scales down but the typography is reflowed.
     if compact:
-        stage="".join(body[2:])
         body=[f'<g class="intro">{text(4,22,"Shivam Nagar",18,ink,extra="letter-spacing='-.5' font-weight='500'")}</g>',
               f'<g transform="translate(0 21) scale(.447)">{stage}</g>']
+    else:
+        body=body[:2]+[stage]
 
     bx,by,bw,bh=(226,3,110,30) if compact else (596,7,147,41)
     xx=bx+bw;yy=by+bh
@@ -552,6 +559,70 @@ def language_section(p,languages,compact=False):
         body.append(f'<g class="rise" style="animation-delay:{.35+i*.13}s"><g transform="translate({x+1:.2f} {y-5}) scale(.9)" stroke="{accent}" color="{accent}" fill="none" stroke-linecap="round" stroke-linejoin="round">{glyph}</g>{text(x+30,y+7,name,13,ink)}{text(x+slot-23,y+7,f"{percent:.1f}%",13,ink,extra="text-anchor=\'end\'")}{rect(x+30,y+21,slot-53,3,p["top"][0])}{rect(x+30,y+21,(slot-53)*percent/100,3,accent)}</g>')
     return section_svg(w,h,"Languages in public repositoriesitories",", ".join(f"{n} {v/total*100:.1f}%" for n,v in shown),''.join(body))
 
+
+# A little rack of real project tools, not third-party shields or an ornamental table.
+# The icons are drawn locally and remain legible without the animated signal.
+STACK_GROUPS = (
+    ("Frontend", ("React", "Next.js", "Astro")),
+    ("Backend", ("Node.js", "Express", "Socket.IO")),
+    ("Data", ("PostgreSQL", "Prisma", "Firebase")),
+    ("Infrastructure", ("Vercel", "Cloudflare", "Docker")),
+    ("Tools", ("Git", "Neovim", "Ghostty")),
+    ("AI tools", ("Codex", "OpenCode", "Capy")),
+)
+STACK_GLYPHS = {
+    "React": ('#83c5d7', '<g stroke-width="1.55"><ellipse cx="12" cy="12" rx="10.6" ry="4.25"/><ellipse cx="12" cy="12" rx="10.6" ry="4.25" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10.6" ry="4.25" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>'),
+    "Next.js": (None, '<circle cx="12" cy="12" r="10.5" fill="currentColor" stroke="none"/><path d="M7.4 16.7V6.9L18.8 19.6M16.7 6.9v7.2" fill="none" stroke="var(--chip-bg)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>'),
+    "Astro": (None, '<path d="M9.3 2h5.4l6.1 16.4q-3.1-1.7-6.2-1.9L12 8l-2.6 8.5q-3.1.2-6.2 1.9Z" fill="currentColor" stroke="none"/><path d="M8 18.4Q12 20 16 18.4q-1 4.5-4 4.5T8 18.4Z" fill="#d88b68" stroke="none"/>'),
+    "Node.js": ('#91b67f', '<path d="M12 1.2 21.6 6.7v11L12 23 2.4 17.7v-11Z" stroke-width="1.65"/><path d="M9.8 6.7v9q0 3.4-3.3 1.8M17.4 9q-1.9-1.8-4-.8-2.8 1.3.6 3.5l1.6.8q3 1.7.8 3.8-1.7 1.6-4.4 0" stroke-width="1.65" fill="none"/>'),
+    "Express": (None, '<path d="M2.2 12.1h9.1q0-6-4.5-6-4.1 0-4.4 6 .1 6.1 4.7 6.1 2.5 0 3.8-1.8M14 6.2l7.8 12m0-12L14 18.2" stroke-width="1.5" stroke-linecap="round"/>'),
+    "Cloudflare": ('#ed9e5b', '<path d="M1.1 16.8q-.8-3.9 3.5-4.8 .7-6.5 6.7-6.5 5.6 0 6.5 5.5l-.7 2.3H7.4l-.7 1.1h10.1l-.8 2.4Z" fill="currentColor" stroke="none"/><path d="M17.3 16.8 18.8 12.2q4.1-.4 4.4 4.6Z" fill="#f3bc75" stroke="none"/><path d="M2.1 18.4h15.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'),
+    "Socket.IO": (None, '<circle cx="12" cy="12" r="10.5" stroke-width="1.7"/><path d="m14.7 3.9-9.3 9.5h7l-3.1 6.7 9.3-9.5h-7Z" fill="currentColor" stroke="none"/>'),
+    "Vercel": (None, '<path d="M12 2.7 22.8 21.4H1.2Z" fill="currentColor" stroke="none"/>'),
+    "Docker": ('#78b4e2', '<g fill="currentColor" stroke="none"><path d="M1.2 12.4h18.6q.3-3.3 3.9-3.1-.2 2.7-3.3 4.8Q18.8 21 10.8 21q-7.5 0-9.6-5.9Z"/><rect x="3.4" y="8.5" width="3.5" height="3.1" rx=".25"/><rect x="7.6" y="8.5" width="3.5" height="3.1" rx=".25"/><rect x="11.8" y="8.5" width="3.5" height="3.1" rx=".25"/><rect x="16" y="8.5" width="3.5" height="3.1" rx=".25"/><rect x="7.6" y="4.7" width="3.5" height="3.1" rx=".25"/><rect x="11.8" y="4.7" width="3.5" height="3.1" rx=".25"/><rect x="11.8" y=".9" width="3.5" height="3.1" rx=".25"/><circle cx="4.5" cy="15.4" r=".85" fill="var(--chip-bg)"/></g>'),
+    "Codex": ('#a49ad9', '<path d="M5.1 19.5a4.3 4.3 0 0 1-3-6.7 4.6 4.6 0 0 1 2.5-7.1 4.6 4.6 0 0 1 7.2-2.5 4.5 4.5 0 0 1 7 2.4 4.6 4.6 0 0 1 2.8 7.1 4.4 4.4 0 0 1-3 6.8l-3.7-.2-3 2.3-3.3-2.3Z" fill="currentColor" stroke="none"/><path d="m6.7 8 4.2 4-4.2 4M13 15.8h4.1" stroke="var(--chip-bg)" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+    "OpenCode": (None, '<path d="M2.4 0H21.6V24H2.4ZM7.2 4.8V19.2H16.8V4.8Z" fill="currentColor" stroke="none" fill-rule="evenodd"/><path d="M7.2 9.6H16.8V19.2H7.2Z" fill="currentColor" opacity=".25" stroke="none"/>'),
+    "Capy": (None, '<path d="M19.7 5.1Q20.7 3.2 22 4.8q1 1.2-.5 3.7Q23 15 17.4 19.5 12 24 6 21.2 1.5 19.2 2 14.8 2.6 8.4 11.3 5.2l1.7-2.1q1.3-1.5 2.5.2l1.2 1.8Z" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.8 10.1q2.5-2.3 4.2-1M5.2 12.8q1.8 2.6 5 1.4M7.4 14.7l-.8 3.6" fill="none" stroke-width="1.85" stroke-linecap="round"/>'),
+    "PostgreSQL": ('#82a8d4', '<path d="M7 5Q2.2 2.2 1.9 7.4q-.5 5.8 3.1 9.1l3.3-4.5M17 5q4.8-2.8 5.1 2.4.5 5.8-3.1 9.1L15.7 12M7.1 5q4.9-4.2 9.8 0l1 5.3-3.9 4.9v4.2q0 3.7-4.3 3.3l-1.4-1.7 2-.9q1 .9 1.2-.8v-4.1L7.1 10.3Z" stroke-width="1.65"/><circle cx="9.7" cy="8.7" r="1" fill="currentColor" stroke="none"/><circle cx="15.1" cy="8.7" r="1" fill="currentColor" stroke="none"/>'),
+    "Prisma": (None, '<path d="M12.3 1.7 3.2 16.3l5.5 6.1L21.6 18 12.3 1.7Z" fill="currentColor" stroke="none"/><path d="M12.7 7.3 9.9 19.3 18.5 16.5Z" fill="var(--chip-bg)" stroke="none"/>'),
+    "Firebase": ('#e2b65a', '<path d="M3 19 6.3 1.5l5.1 10 4.1-7.2L21 19l-9 4Z" fill="currentColor" stroke="none"/><path d="M3 19 11.4 11.5 16.2 19 12 23Z" fill="#f3cd76" stroke="none"/><path d="M6.3 1.5 11.4 11.5 3 19Z" fill="#b98140" stroke="none"/>'),
+    "Git": ('#e0795b', '<path d="M10.5 1.6q1.5-1.5 3 0L22.4 10.5q1.5 1.5 0 3l-8.9 8.9q-1.5 1.5-3 0l-8.9-8.9q-1.5-1.5 0-3Z" fill="currentColor" stroke="none"/><path d="M6.4 5.6 17 16.2M11.3 10.5v7.1" fill="none" stroke="var(--chip-bg)" stroke-width="1.75" stroke-linecap="round"/><circle cx="11.3" cy="10.5" r="2" fill="var(--chip-bg)" stroke="none"/><circle cx="17" cy="16.2" r="2" fill="var(--chip-bg)" stroke="none"/><circle cx="11.3" cy="17.6" r="2" fill="var(--chip-bg)" stroke="none"/>'),
+    "Neovim": ('#85b47e', '<path d="M3.1 5.8 7.4 1.4v17l-4.3 4.2Z" fill="#6c91bd" stroke="none"/><path d="M16.6 5.7 20.9 1.4v21.2l-4.3-4.2Z" fill="currentColor" stroke="none"/><path d="M7.4 1.4 20.9 18.3v4.3L7.4 9.5Z" fill="currentColor" stroke="none"/>'),
+    "Ghostty": ('#91b2df', '<path d="M3 21V10.9a9 9 0 0 1 18 0V21l-4-3-5 3-5-3Z" fill="currentColor" stroke="none"/><path d="m7 8.6 4.4 3.3L7 15.2M13.2 15.2h4" stroke="var(--chip-bg)" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+}
+def tech_stack_section(p,compact=False):
+    w,h=(340,547) if compact else (760,379)
+    pad=4 if compact else 17; gap=12 if compact else 18
+    cols=2 if compact else 3
+    slot=(w-2*pad+gap)/cols
+    ink,muted=p["ink"],p["muted"]
+    body=[text(pad,18,"Tech stack",17,ink,extra='font-weight="500"')]
+    css=""" .stack-signal{animation:stack-signal 4.8s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes stack-signal{0%,12%{opacity:0;transform:translateY(0)}22%{opacity:.95}76%{opacity:.95}90%,100%{opacity:0;transform:translateY(82px)}}
+.stack-icon{animation:stack-icon 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes stack-icon{0%,100%{transform:translateY(0)}12%,22%{transform:translateY(-1.8px)}32%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.stack-signal{display:none}}"""
+    for i,(group,names) in enumerate(STACK_GROUPS):
+        row,col=divmod(i,cols); x=pad+col*slot; y=44+row*166
+        width=slot-gap
+        body.append(f'<g class="rise" style="animation-delay:{.12+i*.11:.2f}s">')
+        body.append(text(x+2,y+6,group,12,muted,extra='font-weight="500"'))
+        body.append(f'<path d="M{x+2:.2f} {y+17}H{x+width-2:.2f}" stroke="{p["top"][2]}" stroke-width=".8" opacity=".65"/>')
+        # Bus and small solder joints behind each locally drawn icon module.
+        lx=x+15; y0=y+38
+        body.append(f'<path d="M{lx:.2f} {y0}v82" stroke="{p["top"][2]}" stroke-width="1.2" stroke-linecap="round" />')
+        # Painter order clips the moving signal naturally behind each opaque icon.
+        body.append(f'<circle class="stack-signal" style="animation-delay:{i*.58:.2f}s" cx="{lx:.2f}" cy="{y0}" r="2.4" fill="{p["hop"]}" opacity="0"/>')
+        for j,name in enumerate(names):
+            cy=y0+j*40; accent,glyph=STACK_GLYPHS[name]
+            if accent and p is THEMES["light"]:
+                accent="#"+''.join(f"{round(int(accent[k:k+2],16)*.76):02x}" for k in (1,3,5))
+            accent=accent or ink
+            body.append(f'<g data-tech="{escape(name)}"><title>{escape(name)}</title><g transform="translate({x+2:.2f} {cy-13})"><g class="stack-icon" style="animation-delay:{i*.42+j*.70:.2f}s"><path d="M3 2h21l4 4v21H7l-4-4Z" fill="{p["side"][1]}"/><path d="M0 3 3 0h20l3 3v20l-3 3H3l-3-3Z" fill="{p["top"][0]}" stroke="{p["top"][3]}" stroke-opacity=".55" stroke-width=".75"/><g transform="translate(3.15 3.15) scale(.82)" style="--chip-bg:{p["top"][0]}" fill="none" stroke="{accent}" color="{accent}" stroke-linecap="round" stroke-linejoin="round">{glyph}</g></g></g>{text(x+38,cy,name,12.4 if compact else 13.2,ink,extra='dominant-baseline="central" font-weight="500"')}</g>')
+        body.append('</g>')
+    desc="; ".join(f"{group}: {', '.join(names)}" for group,names in STACK_GROUPS)
+    return section_svg(w,h,"Tech stack",desc,''.join(body),css)
+
 def project_section(p,key):
     ink,muted=p["ink"],p["muted"]
     edge=p["top"][3];panel=p["top"][1];side=p["side"][2];accent=p["hop"]
@@ -743,6 +814,7 @@ def create_art(days,repos,languages,seed,stats=None,catalog=None):
             assets[f"stats{suffix}-{theme}.svg"]=stats_section(p,days,stats,repos,compact)
             assets[f"activity{suffix}-{theme}.svg"]=activity_section(p,days,compact)
             assets[f"languages{suffix}-{theme}.svg"]=language_section(p,languages,compact)
+            assets[f"stack{suffix}-{theme}.svg"]=tech_stack_section(p,compact)
             assets[f"projects-heading{suffix}-{theme}.svg"]=project_heading(p,compact)
         for key,label,w,path,delay in icons:assets[f"{key}-{theme}.svg"]=social(p,label,path,w,delay)
         for key in ("rewbit","noeur","dotfiles"):assets[f"{key}-{theme}.svg"]=project_section(p,key)

@@ -45,6 +45,16 @@
 
 <br>
 
+<picture>
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/playground/stack-mobile-dark.svg">
+  <source media="(max-width: 480px)" srcset="assets/playground/stack-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/playground/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/playground/stack-light.svg">
+  <img alt="Tech stack: frontend, backend, data, infrastructure, development and AI tools" src="assets/playground/stack-light.svg" width="100%">
+</picture>
+
+<br>
+
 <picture><source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/playground/projects-heading-mobile-dark.svg"><source media="(max-width: 480px)" srcset="assets/playground/projects-heading-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/playground/projects-heading-dark.svg"><img alt="Selected work" src="assets/playground/projects-heading-light.svg" width="100%"></picture>
 <!-- featured-projects:start -->
 <p align="center">
