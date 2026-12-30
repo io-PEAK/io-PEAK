@@ -58,5 +58,11 @@
     "slug": "rewbit",
     "url": "https://github.com/io-PEAK/rewbit",
     "label": "watch + ask"
+  },
+  {
+    "name": "skills",
+    "slug": "skills",
+    "url": "https://github.com/io-PEAK/skills",
+    "label": "agent tooling"
   }
 ]
